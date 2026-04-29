@@ -1,0 +1,165 @@
+@import "./animations.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+  --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.05);
+  --shadow-md: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-lg: 0 10px 15px rgba(0, 0, 0, 0.1);
+  --shadow-xl: 0 20px 25px rgba(0, 0, 0, 0.15);
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+  }
+
+  body {
+    @apply bg-ws-dark-50 text-ws-dark-700 font-sans antialiased;
+    font-feature-settings: "cv11", "ss01";
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    @apply font-heading font-bold text-ws-dark-800;
+  }
+
+  h1 {
+    @apply text-3xl;
+  }
+  h2 {
+    @apply text-2xl;
+  }
+  h3 {
+    @apply text-xl;
+  }
+  h4 {
+    @apply text-lg;
+  }
+
+  a {
+    @apply text-ws-primary-400 hover:text-ws-primary-600 transition-colors;
+  }
+
+  input,
+  textarea,
+  select {
+    @apply bg-ws-dark-100 border border-ws-dark-300 text-ws-dark-800 rounded-md px-3 py-2 text-sm
+           focus:outline-none focus:ring-2 focus:ring-ws-primary-400 focus:border-transparent
+           placeholder:text-ws-dark-500 transition-colors;
+  }
+
+  ::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    @apply bg-ws-dark-300 rounded-md;
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    @apply bg-ws-dark-400;
+  }
+}
+
+@layer components {
+  .card {
+    @apply bg-ws-dark-100 border border-ws-dark-300 rounded-lg p-6 shadow-md
+           transition-shadow hover:shadow-lg;
+  }
+  .card-header {
+    @apply flex items-center justify-between mb-4 pb-4 border-b border-ws-dark-300;
+  }
+  .card-title {
+    @apply text-lg font-semibold text-ws-dark-800;
+  }
+  .card-subtitle {
+    @apply text-sm text-ws-dark-600;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+  .badge-success {
+    @apply bg-ws-success-50 text-ws-success-600;
+  }
+  .badge-warning {
+    @apply bg-ws-warning-50 text-ws-warning-600;
+  }
+  .badge-danger {
+    @apply bg-ws-danger-50 text-ws-danger-600;
+  }
+  .badge-info {
+    @apply bg-ws-primary-50 text-ws-primary-600;
+  }
+  .badge-neutral {
+    @apply bg-ws-dark-200 text-ws-dark-700;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-md font-medium text-sm
+           transition-all duration-fast disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+  .btn-primary {
+    @apply bg-ws-primary-400 text-white hover:bg-ws-primary-600 shadow-sm hover:shadow-md;
+  }
+  .btn-secondary {
+    @apply bg-ws-dark-200 text-ws-dark-800 hover:bg-ws-dark-300;
+  }
+  .btn-ghost {
+    @apply bg-transparent text-ws-primary-400 hover:bg-ws-dark-200;
+  }
+  .btn-danger {
+    @apply bg-ws-danger-500 text-white hover:bg-ws-danger-600;
+  }
+  .btn-icon {
+    @apply p-2 rounded-md hover:bg-ws-dark-200 text-ws-dark-700 transition-colors;
+  }
+
+  .data-table {
+    @apply w-full border-collapse text-sm;
+  }
+  .data-table thead {
+    @apply bg-ws-dark-200 border-b border-ws-dark-300;
+  }
+  .data-table th {
+    @apply px-4 py-3 text-left font-semibold text-ws-dark-700 text-xs uppercase tracking-wide;
+  }
+  .data-table tbody tr {
+    @apply border-b border-ws-dark-300 transition-colors hover:bg-ws-dark-200;
+  }
+  .data-table td {
+    @apply px-4 py-3 text-ws-dark-800;
+  }
+
+  .text-truncate {
+    @apply overflow-hidden whitespace-nowrap text-ellipsis;
+  }
+  .flex-center {
+    @apply flex items-center justify-center;
+  }
+  .flex-between {
+    @apply flex items-center justify-between;
+  }
+  .grid-cols-fit {
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  }
+}
+
+@layer utilities {
+  .container-page {
+    @apply w-full mx-auto px-4 sm:px-5 lg:px-6;
+  }
+  .focus-ring {
+    @apply focus:outline-none focus:ring-2 focus:ring-ws-primary-400 focus:ring-offset-2 focus:ring-offset-ws-dark-50;
+  }
+}

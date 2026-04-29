@@ -1,0 +1,44 @@
+@keyframes ws-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+@keyframes ws-pulse {
+  50% {
+    opacity: 0.5;
+  }
+}
+@keyframes ws-fade-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes ws-slide-up {
+  from {
+    transform: translateY(8px);
+    opacity: 0;
+  }
+  to {
+    transform: translateY(0);
+    opacity: 1;
+  }
+}
+
+.ws-fade-in {
+  animation: ws-fade-in 300ms ease-in-out;
+}
+
+.ws-slide-up {
+  animation: ws-slide-up 300ms ease-in-out;
+}
+
+.spin {
+  animation: ws-spin 700ms linear infinite;
+}
+
+.pulse-soft {
+  animation: ws-pulse 1.5s ease-in-out infinite;
+}
